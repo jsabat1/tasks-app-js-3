@@ -17,3 +17,11 @@ spec:
         image: title-normalizer:local
         ports:
         - containerPort: 5001
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5001
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5001

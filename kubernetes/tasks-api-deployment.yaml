@@ -17,6 +17,14 @@ spec:
         image: tasks-api:local
         ports:
         - containerPort: 5000
-        env:
-        - name: NORMALIZER_URL
-          value: "http://title-normalizer:5001"
+        envFrom:
+        - configMapRef:
+            name: tasks-api-config
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000

@@ -7,7 +7,7 @@ set -euo pipefail
 V=v0.33.0
 SHA=aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
 
-curl -fsSL -o /tmp/kind "https://github.com/kubernetes-sigs/kind/releases/download/${V}/kind-linux-amd64"
+curl -fsSL -o /tmp/kind "https://github.com/kubernetes-sigs/kind/releases/download/${V}/kind-linux-arm64"
 echo "${SHA}  /tmp/kind" | sha256sum -c -
 sudo install -m 0755 /tmp/kind /usr/local/bin/kind
 kind version
